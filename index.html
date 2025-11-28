@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CAE Speaking Practice – Topics 1–15</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+    />
+
+    <!-- React -->
+    <script
+      src="https://unpkg.com/react@17/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body class="min-h-screen p-6 bg-white text-gray-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      // ---------------------------------------------------------
+      // TOPICS 1–15
+      // ---------------------------------------------------------
+      const topics = [
+        {
+          id: 1,
+          title: "Eating More Healthily",
+          prompts: [
+            "Cooking classes",
+            "Clearer food labels",
+            "Reducing takeaway food",
+            "School lunch reforms",
+            "Healthy recipe apps",
+            "Farmers’ markets"
+          ],
+          extra: "Which would have the greatest impact on children?",
+          followUps: [
+            "Why do many people struggle to maintain healthy eating habits?",
+            "Should governments regulate junk-food advertising more strictly?",
+            "How can families encourage children to eat healthily?",
+            "How influential is food culture in shaping people’s diets?"
+          ]
+        },
+        {
+          id: 2,
+          title: "Encouraging Active Citizenship",
+          prompts: [
+            "Community clean-ups",
+            "Volunteering",
+            "Local decision-making meetings",
+            "Youth councils",
+            "Public debates",
+            "Awareness campaigns"
+          ],
+          extra: "Which option is most likely to involve young people?",
+          followUps: [
+            "Why do many people feel disconnected from their local community?",
+            "How important is volunteering for building strong communities?",
+            "How can young people be inspired to participate in civic life?",
+            "Should active citizenship be part of school education?"
+          ]
+        },
+        {
+          id: 3,
+          title: "Making Homes More Energy-Efficient",
+          prompts: [
+            "Better insulation",
+            "Smart thermostats",
+            "Solar panels",
+            "Energy-efficient appliances",
+            "Government subsidies",
+            "Low-energy lighting"
+          ],
+          extra: "Which is the most cost-effective for homeowners?",
+          followUps: [
+            "How can governments encourage people to make their homes greener?",
+            "Should landlords be responsible for energy efficiency in rented homes?",
+            "How will future technology change the way households use energy?",
+            "Are people genuinely willing to change their habits to save energy?"
+          ]
+        },
+        {
+          id: 4,
+          title: "Improving Mental Well-Being",
+          prompts: [
+            "Therapy sessions",
+            "Physical exercise",
+            "Creative hobbies",
+            "Spending time with friends",
+            "Limiting social media",
+            "Healthy diet"
+          ],
+          extra: "Which would benefit teenagers the most?",
+          followUps: [
+            "Why is mental health still a taboo subject in some cultures?",
+            "How can workplaces support employees’ mental well-being?",
+            "How effective are lifestyle changes compared to therapy?",
+            "What impact does social media have on mental health?"
+          ]
+        },
+        {
+          id: 5,
+          title: "Reducing Plastic Waste",
+          prompts: [
+            "Banning single-use plastics",
+            "Refillable container systems",
+            "Education campaigns",
+            "Reward schemes for recycling",
+            "Biodegradable packaging",
+            "Retailer responsibility"
+          ],
+          extra: "Which option is most realistic for supermarkets?",
+          followUps: [
+            "Why is plastic still used so widely despite environmental concerns?",
+            "Should governments introduce stricter bans on harmful plastics?",
+            "How can retailers encourage customers to reduce plastic usage?",
+            "Will biodegradable materials eventually replace most plastics?"
+          ]
+        },
+        {
+          id: 6,
+          title: "Helping New Employees Adapt",
+          prompts: [
+            "Mentorship programmes",
+            "Clear onboarding materials",
+            "Team-building activities",
+            "Regular check-ins",
+            "Training courses",
+            "Flexible schedules"
+          ],
+          extra: "Which would make the biggest difference in the first month?",
+          followUps: [
+            "How important is first-month support for long-term job satisfaction?",
+            "Should onboarding processes be personalised for each employee?",
+            "Can remote onboarding be as effective as in-person onboarding?",
+            "What role do colleagues play in helping new employees settle in?"
+          ]
+        },
+        {
+          id: 7,
+          title: "Improving Quality of Life for the Elderly",
+          prompts: [
+            "Social clubs",
+            "Assisted-living support",
+            "Accessible public spaces",
+            "Home-care services",
+            "Technology training",
+            "Community volunteers"
+          ],
+          extra: "Which would reduce loneliness most effectively?",
+          followUps: [
+            "How can societies change negative attitudes towards ageing?",
+            "Should governments or families be primarily responsible for elderly care?",
+            "How can technology help older people remain independent?",
+            "What challenges do elderly people face in modern cities?"
+          ]
+        },
+        {
+          id: 8,
+          title: "Encouraging Innovation",
+          prompts: [
+            "Research grants",
+            "Collaboration spaces",
+            "Start-up incubators",
+            "University partnerships",
+            "Creative workshops",
+            "Competitions"
+          ],
+          extra: "Which option would benefit small businesses the most?",
+          followUps: [
+            "Is competition or collaboration more effective for innovation?",
+            "Should governments invest more in scientific research?",
+            "How can workplaces create environments that encourage creativity?",
+            "What skills do people need today to be innovative?"
+          ]
+        },
+        {
+          id: 9,
+          title: "Preventing Food Waste",
+          prompts: [
+            "Donation programmes",
+            "Smaller portion sizes in restaurants",
+            "Meal-planning apps",
+            "Composting",
+            "School campaigns",
+            "Clearer expiry labels"
+          ],
+          extra: "Which strategy would be easiest for households?",
+          followUps: [
+            "Why do consumers often buy more food than they actually need?",
+            "Should restaurants be required to donate unsold food?",
+            "How can technology help reduce food waste?",
+            "Do cultural attitudes influence how much food people waste?"
+          ]
+        },
+        {
+          id: 10,
+          title: "Improving Road Safety",
+          prompts: [
+            "Speed-limit enforcement",
+            "Driver-education courses",
+            "Better road lighting",
+            "More pedestrian crossings",
+            "Public awareness campaigns",
+            "Cycling lanes"
+          ],
+          extra: "Which measure would most reduce accidents?",
+          followUps: [
+            "Should driving tests be made more difficult?",
+            "How can improvements in public transport reduce road accidents?",
+            "Should dangerous driving lead to lifetime driving bans?",
+            "How might self-driving cars change attitudes to road safety?"
+          ]
+        },
+        {
+          id: 11,
+          title: "Making Workplaces More Eco-Friendly",
+          prompts: [
+            "Recycling bins",
+            "Energy-efficient lighting",
+            "Remote working",
+            "Paperless systems",
+            "Car-pool incentives",
+            "Office plants"
+          ],
+          extra: "Which would be cheapest for companies to implement?",
+          followUps: [
+            "Should companies receive rewards for adopting green policies?",
+            "How can employees be encouraged to behave sustainably at work?",
+            "Is remote working truly environmentally sustainable?",
+            "What obstacles prevent companies from going greener?"
+          ]
+        },
+        {
+          id: 12,
+          title: "Supporting Local Businesses",
+          prompts: [
+            "Social-media promotion",
+            "Local markets",
+            "Tax incentives",
+            "Community loyalty programmes",
+            "Workshops for entrepreneurs",
+            "Collaboration with schools"
+          ],
+          extra: "Which idea would have immediate results?",
+          followUps: [
+            "How important are small businesses for local communities?",
+            "How can consumers be encouraged to buy locally?",
+            "Should governments provide more support for start-ups?",
+            "How has online shopping affected small businesses?"
+          ]
+        },
+        {
+          id: 13,
+          title: "Ways to Improve Concentration",
+          prompts: [
+            "Reducing distractions",
+            "Taking regular breaks",
+            "Using productivity apps",
+            "Setting specific goals",
+            "Background music",
+            "Physical activity"
+          ],
+          extra: "Which helps the most during long study sessions?",
+          followUps: [
+            "How has technology affected people’s ability to concentrate?",
+            "Should schools teach concentration and study-skills techniques?",
+            "Can multitasking ever be effective?",
+            "How does physical health influence concentration?"
+          ]
+        },
+        {
+          id: 14,
+          title: "Making Science More Engaging",
+          prompts: [
+            "Hands-on experiments",
+            "Museum visits",
+            "Science fairs",
+            "Online simulations",
+            "Guest scientists",
+            "Group projects"
+          ],
+          extra: "Which method is best for sparking early interest in children?",
+          followUps: [
+            "Why do many students lose interest in science as they grow older?",
+            "Should science education focus more on real-world applications?",
+            "How important are teachers in forming students’ attitudes to science?",
+            "How can new technology transform science learning?"
+          ]
+        },
+        {
+          id: 15,
+          title: "Supporting People Who Want a Career Change",
+          prompts: [
+            "Career-counselling services",
+            "Retraining courses",
+            "Mentorship",
+            "Financial support",
+            "Online learning platforms",
+            "Work-experience opportunities"
+          ],
+          extra: "Which option would help adults make confident decisions?",
+          followUps: [
+            "Why are career changes becoming more common in today’s world?",
+            "How can governments support adults who need to retrain?",
+            "What challenges do people face when changing careers later in life?",
+            "Should employers encourage staff to explore new career paths?"
+          ]
+        }
+      ];
+
+      // ---------------------------------------------------------
+      // FUNCTIONS MAP
+      // ---------------------------------------------------------
+      const functionsMap = {
+        "Giving Opinions": [
+          "I personally think…",
+          "From my point of view…",
+          "I'd say that…",
+          "To me, it seems that…",
+          "In my experience…",
+          "I tend to believe that…",
+          "As far as I’m concerned…",
+          "The way I see it…"
+        ],
+        "Asking for Opinions": [
+          "What do you think about…?",
+          "How do you feel about…?",
+          "Would you agree that…?",
+          "What’s your take on this?",
+          "Do you see it the same way?",
+          "How do you see this issue?",
+          "Would you say this is true?",
+          "Shall we consider your view on this?"
+        ],
+        "Agreeing": [
+          "I totally agree.",
+          "That's a good point.",
+          "Absolutely, I see what you mean.",
+          "I couldn’t agree more.",
+          "Yes, that makes perfect sense.",
+          "You're absolutely right.",
+          "That’s exactly how I feel.",
+          "I’m with you on that."
+        ],
+        "Disagreeing Politely": [
+          "I'm not sure I agree with that.",
+          "I see your point, but…",
+          "I’m afraid I have a different view.",
+          "I get what you're saying, although…",
+          "I’m not entirely convinced.",
+          "I see it a bit differently.",
+          "That’s an interesting point, but…",
+          "I’m not sure that’s always the case."
+        ],
+        "Clarifying": [
+          "So, what you're saying is…?",
+          "Do you mean that…?",
+          "Could you explain that a bit more?",
+          "Just to be clear, are you suggesting that…?",
+          "Could you clarify what you meant by…?",
+          "Are you saying that…?",
+          "Let me check I’ve understood you correctly…",
+          "Can you expand on that idea?"
+        ],
+        "Suggesting Ideas": [
+          "How about we consider…?",
+          "Maybe we could look at…",
+          "One possible option is…",
+          "We could also think about…",
+          "Another idea might be…",
+          "Perhaps it would be worth considering…",
+          "Why don’t we explore…?",
+          "It might be helpful to think about…"
+        ],
+        "Evaluating Options": [
+          "This might be more effective because…",
+          "The main advantage is…",
+          "On the other hand…",
+          "One drawback could be…",
+          "A clear benefit is that…",
+          "This option stands out because…",
+          "However, we should also consider…",
+          "Compared to the others, this seems…"
+        ],
+        "Reaching a Decision": [
+          "Shall we go with…?",
+          "It seems the best option is…",
+          "We both seem to agree that…",
+          "So, should we decide on…?",
+          "Let’s settle on…",
+          "Which one do you think we should choose?",
+          "It looks like we’re leaning towards…",
+          "Why don’t we agree on this option?"
+        ],
+        "Keeping the Discussion Flowing": [
+          "What else should we consider?",
+          "Shall we look at the next point?",
+          "Do you want to add anything?",
+          "Is there anything we’ve missed?",
+          "Maybe we should move on to another idea.",
+          "Let’s think about another option.",
+          "How about we compare the ideas now?",
+          "Shall we try to summarise our thoughts?"
+        ]
+      };
+
+      // ---------------------------------------------------------
+      // APP COMPONENT
+      // ---------------------------------------------------------
+      function App() {
+        const [selectedTopicId, setSelectedTopicId] = useState(topics[0].id);
+        const [selectedFunction, setSelectedFunction] = useState(
+          Object.keys(functionsMap)[0]
+        );
+        const [example, setExample] = useState("");
+
+        const selectedTopic = topics.find((t) => t.id === selectedTopicId);
+        const currentPhrases = functionsMap[selectedFunction] || [];
+
+        const generateExample = () => {
+          if (!selectedTopic || currentPhrases.length === 0) return;
+          const phraseRaw =
+            currentPhrases[Math.floor(Math.random() * currentPhrases.length)];
+          const phrase = phraseRaw.replace("…", "");
+          const prompt =
+            selectedTopic.prompts[
+              Math.floor(Math.random() * selectedTopic.prompts.length)
+            ];
+          const sentence = `${phrase} For example, ${prompt.toLowerCase()} could be a particularly effective approach in this situation.`;
+          setExample(sentence);
+        };
+
+        return (
+          <div className="max-w-7xl mx-auto">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-blue-700">
+              CAE Speaking Practice – Topics 1–15
+            </h1>
+
+            <p className="text-center text-lg mb-6 text-gray-700">
+              Choose a topic, explore the prompts and follow-up questions, and use the
+              functions to build natural, C1-level discussion.
+            </p>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              {/* LEFT: Topics */}
+              <div className="bg-pink-100 p-4 rounded-xl shadow-sm">
+                <h2 className="text-2xl font-bold mb-3">Topics (1–15)</h2>
+                <div className="space-y-2 max-h-[32rem] overflow-y-auto pr-1">
+                  {topics.map((t) => (
+                    <button
+                      key={t.id}
+                      className={
+                        "w-full text-left p-3 rounded-lg text-base md:text-lg transition " +
+                        (t.id === selectedTopicId
+                          ? "bg-pink-400 text-white"
+                          : "bg-pink-50 hover:bg-pink-200")
+                      }
+                      onClick={() => setSelectedTopicId(t.id)}
+                    >
+                      {t.id}. {t.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* MIDDLE: Prompts & Questions */}
+              <div className="bg-green-100 p-4 rounded-xl shadow-sm">
+                <h2 className="text-2xl font-bold mb-3">Prompts &amp; Questions</h2>
+
+                {selectedTopic && (
+                  <div className="bg-green-50 rounded-lg p-3 space-y-3 max-h-[32rem] overflow-y-auto">
+                    <h3 className="font-semibold text-xl">
+                      {selectedTopic.id}. {selectedTopic.title}
+                    </h3>
+
+                    <div>
+                      <h4 className="font-semibold text-lg">Prompts:</h4>
+                      <ul className="list-disc list-inside text-base md:text-lg space-y-1">
+                        {selectedTopic.prompts.map((p, i) => (
+                          <li key={i}>{p}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-lg">Extra question:</h4>
+                      <p className="text-base md:text-lg">{selectedTopic.extra}</p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-lg">Follow-up questions:</h4>
+                      <ul className="list-disc list-inside text-base md:text-lg space-y-1">
+                        {selectedTopic.followUps.map((q, i) => (
+                          <li key={i}>{q}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* RIGHT: Functions + Expressions + Example */}
+              <div className="bg-blue-100 p-4 rounded-xl shadow-sm flex flex-col gap-3">
+                <h2 className="text-2xl font-bold mb-2">Useful Functions</h2>
+
+                <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                  {Object.keys(functionsMap).map((f) => (
+                    <button
+                      key={f}
+                      className={
+                        "w-full text-left p-2 rounded-lg text-base md:text-lg transition " +
+                        (f === selectedFunction
+                          ? "bg-blue-400 text-white"
+                          : "bg-blue-50 hover:bg-blue-200")
+                      }
+                      onClick={() => setSelectedFunction(f)}
+                    >
+                      {f}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Expressions panel with light amber background */}
+                <div className="bg-amber-50 rounded-lg p-3 flex-1 overflow-y-auto">
+                  <h3 className="font-semibold mb-2 text-xl">
+                    Expressions for: {selectedFunction}
+                  </h3>
+                  <ul className="list-disc list-inside text-base md:text-lg space-y-1">
+                    {currentPhrases.map((expr, i) => (
+                      <li key={i}>{expr}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-yellow-50 rounded-lg p-3 mt-2">
+                  <div className="flex justify-between items-center mb-2">
+                    <h3 className="font-semibold text-lg">Contextual C1 Example</h3>
+                    <button
+                      className="px-3 py-1 rounded-md bg-yellow-300 hover:bg-yellow-400 text-sm font-semibold"
+                      onClick={generateExample}
+                    >
+                      Generate
+                    </button>
+                  </div>
+
+                  {selectedTopic && (
+                    <p className="text-sm text-gray-700 mb-1">
+                      Topic: <strong>{selectedTopic.title}</strong>
+                    </p>
+                  )}
+
+                  {example ? (
+                    <p className="italic text-base md:text-lg mt-1">“{example}”</p>
+                  ) : (
+                    <p className="text-sm text-gray-600">
+                      Select a topic and a function, then click{" "}
+                      <span className="font-semibold">Generate</span> to see a
+                      contextualised example.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById("root"));
+    </script>
+  </body>
+</html>
